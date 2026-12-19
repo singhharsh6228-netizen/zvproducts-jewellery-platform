@@ -1,4 +1,4 @@
-# ZVPRODUCTS Jewellery Platform
+# zvproducts
 
 Public Next.js jewellery website for ZVPRODUCTS.
 
