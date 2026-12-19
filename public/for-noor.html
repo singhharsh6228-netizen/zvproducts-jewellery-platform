@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ostra · For Noor</title>
+<meta name="description" content="A personal pitch letter from ostra, a small brand studio, to Noor about her upcoming natural wine and ceramics bar.">
+<meta name="theme-color" content="#E4DED3">
+<script>
+  (function () {
+    try {
+      var ok =
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        typeof window.IntersectionObserver !== "undefined" &&
+        typeof Element !== "undefined" &&
+        typeof Element.prototype.animate === "function";
+      if (ok) document.documentElement.classList.add("anim");
+    } catch (e) {}
+  })();
+</script>
+<style>
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Signature";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://fonts.gstatic.com/s/mrssaintdelafield/v14/v6-IGZDIOVXH9xtmTZfRagunqBw5WC62QKknLw.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    --paper: #e4ded3;
+    --stone: #c9c3b8;
+    --ink: #1b1815;
+    --body: #5e574f;
+    --oxblood: #8a0b12;
+    --oxblood-deep: #6e070d;
+    --column: clamp(300px, 43.2vw, 780px);
+    --globe: clamp(300px, 45vw, 860px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--body);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--oxblood); color: #f4eee6; }
+
+  .column {
+    width: var(--column);
+    margin: 0 auto;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    padding-top: 72px;
+    display: flex;
+    align-items: center;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+  }
+  .logo svg { display: block; width: 34px; height: 28px; }
+  .wordmark {
+    font-size: 18px;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  /* ---------- letter ---------- */
+  .letter { padding-top: 72px; }
+  .letter h1 {
+    margin: 0;
+    font-size: clamp(25px, 2.12vw, 38px);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line > span { display: block; }
+  .letter p {
+    margin: 26px 0 0;
+    max-width: 88%;
+    color: var(--body);
+    font-size: clamp(14px, 1.04vw, 17px);
+    line-height: 1.5;
+  }
+
+  /* ---------- globe ---------- */
+  .globe-wrap {
+    width: var(--globe);
+    height: var(--globe);
+    margin: 70px auto 0;
+    position: relative;
+  }
+  .globe-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .globe-wrap canvas.drag { cursor: grabbing; }
+  .globe-fallback {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #d3c8b8, #c4b6a2 72%);
+    display: none;
+  }
+  html.no-webgl .globe-fallback { display: block; }
+
+  /* ---------- studio text ---------- */
+  .studio { padding-top: 56px; }
+  .studio p {
+    margin: 0 0 28px;
+    max-width: 92%;
+    color: var(--body);
+    font-size: clamp(14px, 1.04vw, 17px);
+    line-height: 1.5;
+  }
+  .studio p:last-child { margin-bottom: 0; }
+  .pull {
+    margin: 92px 0 88px;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+    color: var(--oxblood);
+    font-size: clamp(20px, 1.62vw, 29px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.014em;
+  }
+  .pull .br { display: block; }
+
+  /* ---------- work row ---------- */
+  .work {
+    margin-top: 64px;
+    width: calc(100vw - (100vw - var(--column)) / 2);
+    margin-right: calc((100vw - var(--column)) / -2);
+    overflow: hidden;
+  }
+  .track {
+    display: flex;
+    gap: 17px;
+    will-change: transform;
+  }
+  .card {
+    width: clamp(240px, 22.1vw, 400px);
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .card .no {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--oxblood);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 318 / 275;
+    border-radius: 2px;
+    background-color: var(--stone);
+    background-repeat: no-repeat;
+    background-size: 200% auto;
+  }
+  .pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: #fbf8f3;
+    color: #1b1815;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 9px 13px;
+    border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(27, 24, 21, 0.12);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .card:hover .pill, .card:focus-visible .pill { opacity: 1; transform: none; }
+
+  /* ---------- sign-off ---------- */
+  .signoff {
+    padding: 62px 0 140px;
+  }
+  .thanks {
+    margin: 0;
+    color: var(--body);
+    font-size: clamp(14px, 1.04vw, 17px);
+    line-height: 1.5;
+    max-width: 92%;
+  }
+  .sig {
+    display: block;
+    margin: 34px 0 0 -4px;
+    height: 0.9em;
+    font-family: "Signature", cursive;
+    font-size: clamp(52px, 4.1vw, 70px);
+    line-height: 1;
+    color: var(--ink);
+  }
+  .nameblock {
+    margin: 26px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    height: 43px;
+    padding: 0 30px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-primary { background: var(--oxblood); color: #fbf5ee; border: 1px solid var(--oxblood); }
+  .btn-primary:hover { background: var(--oxblood-deep); border-color: var(--oxblood-deep); }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(27, 24, 21, 0.42);
+    color: #3a342e;
+  }
+  .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+  .card:focus-visible, .btn:focus-visible, .logo:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: 3px;
+  }
+
+  /* ---------- reveal starting states ---------- */
+  html.anim .reveal { opacity: 0; }
+  html.anim .rise { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  html.anim .line > span { transform: translateY(105%); }
+  html.anim .sig { clip-path: inset(0 100% 0 0); }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 820px) {
+    .column { width: calc(100vw - 44px); }
+    .globe-wrap {
+      width: calc(100vw - 24px);
+      height: calc(100vw - 24px);
+      margin-top: 46px;
+    }
+    .masthead { padding-top: 34px; }
+    .wordmark { font-size: 17px; }
+    .letter { padding-top: 52px; }
+    .letter h1 { font-size: 27px; }
+    .letter p { max-width: 100%; font-size: 15px; }
+    .studio { padding-top: 40px; }
+    .studio p { max-width: 100%; font-size: 15px; }
+    .pull {
+      font-size: 22px;
+      text-wrap: balance;
+      margin: 64px 0 60px;
+    }
+    .pull .br { display: inline; }
+    .work { margin-top: 48px; }
+    .card { width: 72vw; }
+    .track { gap: 12px; }
+    .signoff { padding: 48px 0 96px; }
+    .thanks { font-size: 15px; max-width: 100%; }
+    .sig { font-size: 56px; }
+    .pill { opacity: 1; transform: none; }
+    .work-scroll { overflow-x: auto; }
+    .work { width: calc(100vw - 22px); margin-right: calc((100vw - var(--column)) / -2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.anim .reveal,
+    html.anim .rise,
+    html.anim .line > span { opacity: 1 !important; transform: none !important; filter: none !important; }
+    html.anim .sig { clip-path: none !important; }
+    .work { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="column">
+  <!-- 3.1 masthead -->
+  <header class="masthead">
+    <a class="logo rise" href="#" aria-label="ostra, home">
+      <svg viewBox="0 0 34 28" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.3 5 C4 2, 10 0.7, 17 0.7 C24 0.7, 30 2, 31.7 5 C30 14, 24 21, 17 25.2 C10 21, 4 14, 2.3 5 Z"/>
+          <path d="M17 25.2 L17 1.3"/>
+          <path d="M17 25.2 L10.8 2.1"/>
+          <path d="M17 25.2 L23.2 2.1"/>
+          <path d="M17 25.2 L5.6 3.6"/>
+          <path d="M17 25.2 L28.4 3.6"/>
+          <path d="M17 25.2 L2.3 5.6"/>
+          <path d="M17 25.2 L31.7 5.6"/>
+        </g>
+        <path d="M13.6 25.6 L20.4 25.6 L19.3 27.4 L14.7 27.4 Z" fill="currentColor"/>
+      </svg>
+      <span class="wordmark">ostra</span>
+    </a>
+  </header>
+
+  <!-- 3.2 letter -->
+  <section class="letter">
+    <h1 aria-label="For Noor, and what comes next">
+      <span class="line" aria-hidden="true"><span>For Noor,</span></span>
+      <span class="line" aria-hidden="true"><span>and what comes next</span></span>
+    </h1>
+    <p class="rise">Hi Noor, opening a natural wine and ceramics bar feels like the most natural next step for you. I put this page together because the way you set a table, glaze a cup and host a room already reads like a brand. It deserves a home that feels the same.</p>
+  </section>
+
+  <!-- 3.3 globe -->
+  <div class="globe-wrap" id="globeWrap">
+    <div class="globe-fallback"></div>
+    <canvas id="globe" role="img" aria-label="A slowly turning globe of photographs: red wine by candlelight, clay cups on the wheel, figs on terracotta, linen tables and stone walls. Drag to spin it."></canvas>
+  </div>
+
+  <!-- 3.4 studio text -->
+  <section class="studio">
+    <p class="rise">My name is Ines. Together with my partner Theo, I run a small studio called ostra. We make brands, websites and digital products for founder-led places. Most of these turn into years-long relationships, long after the doors first open.</p>
+
+    <p class="pull rise">A bar like yours only works when it<span class="br"><br></span>feels like a place, not a product.</p>
+
+    <p class="rise">Anything less feels borrowed. We stay close to the craft, work side by side with founders and skip the templates, so what we make feels as handmade as the cups you throw. The work lasts because it starts from you.</p>
+
+    <p class="rise">The projects below each show a different part of what a place like yours needs: warm, tactile storytelling for people who come back, not a shop that looks like it was set up in an afternoon.</p>
+  </section>
+
+  <!-- 3.5 work row -->
+  <div class="work work-scroll">
+    <div class="track" id="track">
+      <a class="card rise" href="#" aria-label="View project 01: Vela, wine bar identity">
+        <span class="no">01</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_8a37af35-014e-49a3-9484-2ce21afdd77f.png&amp;w=1400&amp;q=85');background-position:0% 6%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 02: Ferro, ceramics studio">
+        <span class="no">02</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_8a37af35-014e-49a3-9484-2ce21afdd77f.png&amp;w=1400&amp;q=85');background-position:100% 94%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 03: Mattina, bakery website">
+        <span class="no">03</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_215016_d92f187f-c236-48b9-8ac4-f85f5290624e.png&amp;w=1400&amp;q=85');background-position:0% 6%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 04: Fico, supper club">
+        <span class="no">04</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_8a37af35-014e-49a3-9484-2ce21afdd77f.png&amp;w=1400&amp;q=85');background-position:100% 6%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 05: Ambra, fragrance launch">
+        <span class="no">05</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_215016_d92f187f-c236-48b9-8ac4-f85f5290624e.png&amp;w=1400&amp;q=85');background-position:0% 94%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 06: Tornio, pottery school">
+        <span class="no">06</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_8a37af35-014e-49a3-9484-2ce21afdd77f.png&amp;w=1400&amp;q=85');background-position:0% 94%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 07: Casa Lino, boutique hotel">
+        <span class="no">07</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_215016_d92f187f-c236-48b9-8ac4-f85f5290624e.png&amp;w=1400&amp;q=85');background-position:100% 6%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+      <a class="card rise" href="#" aria-label="View project 08: Oliva, olive oil shop">
+        <span class="no">08</span>
+        <div class="thumb" style="background-image:url('https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_215016_d92f187f-c236-48b9-8ac4-f85f5290624e.png&amp;w=1400&amp;q=85');background-position:100% 94%">
+          <span class="pill">View Project</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 3.6 sign-off -->
+  <section class="signoff">
+    <p class="thanks rise">Thank you for reading this far, Noor. We&rsquo;d love to hear from you, zero commitment.</p>
+    <span class="sig" aria-hidden="true">Ines</span>
+    <p class="nameblock rise">Ines Marlow<br>Co-founder, ostra</p>
+    <div class="actions rise">
+      <a class="btn btn-primary" href="#">Book a call</a>
+      <a class="btn btn-secondary" href="#">About us</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  // ---------- 5. Text reveals (Web Animations API) ----------
+  (function () {
+    if (!document.documentElement.classList.contains("anim")) return;
+    var EASE = "cubic-bezier(.22,.8,.24,1)";
+
+    function riseIn(el, delay, duration) {
+      el.animate(
+        [
+          { opacity: 0, transform: "translateY(18px)", filter: "blur(6px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" }
+        ],
+        { duration: duration || 1000, delay: delay || 0, easing: EASE, fill: "backwards" }
+      );
+    }
+
+    window.addEventListener("load", function () {
+      var logo = document.querySelector(".logo");
+      if (logo) riseIn(logo, 0, 1000);
+
+      var lines = document.querySelectorAll(".line > span");
+      lines.forEach(function (span, i) {
+        span.animate(
+          [{ transform: "translateY(105%)" }, { transform: "translateY(0)" }],
+          {
+            duration: 1100,
+            delay: i === 0 ? 120 : 230,
+            easing: "cubic-bezier(.2,.75,.15,1)",
+            fill: "backwards"
+          }
+        );
+      });
+
+      var letterP = document.querySelector(".letter p");
+      if (letterP) riseIn(letterP, 420, 1000);
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          observer.unobserve(el);
+
+          if (el.classList.contains("sig")) {
+            el.animate(
+              [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+              {
+                duration: 1400,
+                delay: 180,
+                easing: "cubic-bezier(.6,.1,.3,1)",
+                fill: "backwards"
+              }
+            );
+            return;
+          }
+
+          var delay = 0;
+          if (el.classList.contains("card")) {
+            var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+            var idx = cards.indexOf(el);
+            delay = idx < 5 ? idx * 110 : 440;
+          } else if (el.classList.contains("nameblock")) {
+            delay = 350;
+          } else if (el.classList.contains("actions")) {
+            delay = 480;
+          }
+          riseIn(el, delay, 1000);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+
+    document
+      .querySelectorAll(".studio .rise, .card, .thanks, .sig, .nameblock, .actions")
+      .forEach(function (el) {
+        observer.observe(el);
+      });
+  })();
+
+  // ---------- 6. Work slider ----------
+  (function () {
+    var track = document.getElementById("track");
+    if (!track) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    var sliding = false;
+
+    function step() {
+      if (sliding || document.hidden || !track.children.length) return;
+      var first = track.children[0];
+      var cardWidth = first.getBoundingClientRect().width;
+      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || "17") || 17;
+      sliding = true;
+
+      var anim = track.animate(
+        [{ transform: "translateX(0px)" }, { transform: "translateX(" + -(cardWidth + gap) + "px)" }],
+        { duration: 900, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }
+      );
+
+      anim.onfinish = function () {
+        track.appendChild(first);
+        anim.cancel();
+        sliding = false;
+      };
+    }
+
+    setInterval(step, 2400);
+  })();
+</script>
+
+<script type="module">
+  import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+  const SHEETS = [
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_972ea009-91d2-42a4-977a-ed382291fd28.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_de043f21-7922-4703-a5c9-82046204cc89.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214909_66badb95-f635-4a07-9c15-c67f5d88d0f7.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214909_5507f81c-80cd-47a0-983d-4345ddeb8612.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214909_606ced4c-e1f6-421f-b4e2-9bd156d968ce.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214910_218c82bf-b1c3-4c6f-a423-5b3636edcc17.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_215016_855d2215-f3f5-4580-8a0f-9ba6087fc97f.png&w=1536&q=82",
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261112_214908_feb56792-db60-49c5-9158-c19319c26fc0.png&w=1536&q=82"
+  ];
+
+  const PAPER = new THREE.Color("#E4DED3");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const canvas = document.getElementById("globe");
+  const wrap = document.getElementById("globeWrap");
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  } catch (err) {
+    document.documentElement.classList.add("no-webgl");
+  }
+
+  if (renderer) {
+    const camera = new THREE.PerspectiveCamera(
+      (2 * Math.asin(1 / 3.7) * 180) / Math.PI * 1.015,
+      1,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0, 3.7);
+
+    const scene = new THREE.Scene();
+    const group = new THREE.Group();
+    group.rotation.x = 0.2;
+    group.rotation.y = -0.6;
+    scene.add(group);
+
+    // ---- seeded Park-Miller randomness ----
+    let seed = 20261113;
+    function rand() {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    }
+
+    // ---- latitude bands ----
+    const bandHeights = [11, 14, 17, 21, 24, 21, 17, 14, 11];
+    const GAP = 2.1;
+    const total = bandHeights.reduce((a, b) => a + b, 0) + GAP * (bandHeights.length - 1);
+    let cursor = (180 - total) / 2;
+
+    const tiles = [];
+
+    bandHeights.forEach((height, ringIndex) => {
+      const thetaStart = cursor;
+      const thetaLength = height;
+      cursor += height + GAP;
+
+      const centreDeg = thetaStart + height / 2;
+      const sinC = Math.max(0.12, Math.sin((centreDeg * Math.PI) / 180));
+
+      // build one ring of tiles + gaps, then scale so the ring closes exactly
+      const widths = [];
+      const gaps = [];
+      let sum = 0;
+      while (sum < 360) {
+        const w = (height * (0.82 + rand() * 0.62)) / sinC;
+        const g = GAP / sinC;
+        widths.push(w);
+        gaps.push(g);
+        sum += w + g;
+      }
+      const scale = 360 / sum;
+
+      let phi = rand() * 360;
+      widths.forEach((wDeg, i) => {
+        const w = wDeg * scale;
+        const g = gaps[i] * scale;
+
+        let tStart = thetaStart;
+        let tLength = thetaLength;
+        if (rand() < 0.45) {
+          const short = height * rand() * 0.2;
+          tLength = height - short;
+          tStart = rand() < 0.5 ? thetaStart : thetaStart + short;
+        }
+
+        tiles.push({
+          ringIndex,
+          phiStartDeg: phi,
+          phiLengthDeg: w,
+          thetaStartDeg: tStart,
+          thetaLengthDeg: tLength,
+          centreDeg
+        });
+
+        phi = (phi + w + g) % 360;
+      });
+    });
+
+    // ---- photo assignment + UV rect crop ----
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+    const textures = new Array(8).fill(null);
+    let loadedCount = 0;
+
+    function quadrantUV(index) {
+      const q = Math.floor(index / 8) % 4; // 0 tl, 1 tr, 2 bl, 3 br
+      return {
+        x: q === 1 || q === 3 ? 0.5 : 0,
+        y: q === 2 || q === 3 ? 0.5 : 0
+      };
+    }
+
+    const vertexShader = `
+      varying vec2 vUv;
+      varying float vFacing;
+      void main() {
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vec3 n = normalize(normalMatrix * normal);
+        vec3 dir = normalize(-mv.xyz);
+        vFacing = clamp(dot(n, dir), 0.0, 1.0);
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+
+    const fragmentShader = `
+      precision highp float;
+      uniform sampler2D uMap;
+      uniform vec4 uRect;
+      uniform float uOpacity;
+      uniform float uAspect;
+      varying vec2 vUv;
+      varying float vFacing;
+
+      float sdRoundRect(vec2 p, vec2 b, float r) {
+        vec2 q = abs(p) - b + r;
+        return min(max(q.x, q.y), 0.0) + length(max(q, vec2(0.0))) - r;
+      }
+
+      void main() {
+        vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+        float d = sdRoundRect(p, vec2(0.5 * uAspect, 0.5), 0.085);
+        float aa = 1.2 * fwidth(d);
+        float mask = 1.0 - smoothstep(-aa, aa, d);
+        if (mask < 0.003) discard;
+
+        vec2 st = uRect.xy + vUv * uRect.zw;
+        vec3 col = texture2D(uMap, st).rgb;
+        float fade = pow(1.0 - vFacing, 2.2) * 0.62;
+        col = mix(col, vec3(0.894, 0.871, 0.827), fade);
+
+        float alpha = mask * uOpacity;
+        gl_FragColor = vec4(col * alpha, alpha);
+      }
+    `;
+
+    const meshes = [];
+
+    tiles.forEach((tile, n) => {
+      const sheetIndex = n % 8;
+      const quadrant = quadrantUV(n);
+
+      const phiStart = (tile.phiStartDeg * Math.PI) / 180;
+      const phiLength = (tile.phiLengthDeg * Math.PI) / 180;
+      const thetaStart = (tile.thetaStartDeg * Math.PI) / 180;
+      const thetaLength = (tile.thetaLengthDeg * Math.PI) / 180;
+
+      const thetaMid = thetaStart + thetaLength / 2;
+      const aspect = Math.max(0.2, (Math.sin(thetaMid) * phiLength) / thetaLength);
+
+      // quadrant inset 3.5%, then centre-crop to the tile aspect
+      const inset = 0.5 * 0.07;
+      const qSize = 0.5 - inset * 2;
+      let w = qSize;
+      let h = qSize;
+      if (aspect >= 1) h = qSize / aspect;
+      else w = qSize * aspect;
+
+      const rect = {
+        x: quadrant.x + inset + (qSize - w) / 2,
+        y: quadrant.y + inset + (qSize - h) / 2,
+        z: w,
+        w: h
+      };
+
+      const widthSegments = Math.max(6, Math.round(tile.phiLengthDeg / 3));
+      const heightSegments = Math.max(6, Math.round(tile.thetaLengthDeg / 3));
+
+      const geometry = new THREE.SphereGeometry(
+        1,
+        widthSegments,
+        heightSegments,
+        phiStart,
+        phiLength,
+        thetaStart,
+        thetaLength
+      );
+
+      const material = new THREE.ShaderMaterial({
+        vertexShader,
+        fragmentShader,
+        transparent: true,
+        depthWrite: true,
+        side: THREE.FrontSide,
+        uniforms: {
+          uMap: { value: null },
+          uRect: { value: new THREE.Vector4(rect.x, rect.y, rect.z, rect.w) },
+          uOpacity: { value: reduced ? 1 : 0 },
+          uAspect: { value: aspect }
+        }
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.scale.setScalar(reduced ? 1 : 0.9);
+      group.add(mesh);
+
+      meshes.push({
+        mesh,
+        material,
+        sheetIndex,
+        rect,
+        ringFromBottom: bandHeights.length - 1 - tile.ringIndex
+      });
+    });
+
+    // sort tiles inside each ring by longitude for the build-up order
+    const ringTiles = {};
+    meshes.forEach((m, i) => {
+      const ring = tiles[i].ringIndex;
+      (ringTiles[ring] = ringTiles[ring] || []).push({ i, phi: tiles[i].phiStartDeg });
+    });
+    const delays = new Array(meshes.length).fill(0);
+    Object.keys(ringTiles).forEach((ring) => {
+      const list = ringTiles[ring].sort((a, b) => a.phi - b.phi);
+      list.forEach((entry, order) => {
+        delays[entry.i] = Number(ring) * 0 + (bandHeights.length - 1 - Number(ring)) * 0.2 + (order / list.length) * 0.42;
+      });
+    });
+
+    // ---- textures ----
+    SHEETS.forEach((url, i) => {
+      loader.load(
+        url,
+        (tex) => {
+          textures[i] = tex;
+          loadedCount += 1;
+          meshes.forEach((m) => {
+            if (m.sheetIndex === i) m.material.uniforms.uMap.value = tex;
+          });
+          if (loadedCount >= SHEETS.length) startIntro();
+        },
+        undefined,
+        () => {
+          loadedCount += 1;
+          if (loadedCount >= SHEETS.length) startIntro();
+        }
+      );
+    });
+
+    // ---- resize ----
+    function resize() {
+      const size = Math.max(1, wrap.clientWidth);
+      renderer.setSize(size, size, false);
+      camera.aspect = 1;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resize).observe(wrap);
+    } else {
+      window.addEventListener("resize", resize);
+    }
+
+    // ---- intro + tile build-up ----
+    let introStart = null;
+    let introDone = reduced;
+    const BUILD_END = 2.5;
+
+    function startIntro() {
+      if (introStart === null && !reduced) introStart = performance.now() / 1000;
+    }
+    setTimeout(() => startIntro(), 4000);
+    if (reduced) {
+      meshes.forEach((m) => {
+        m.material.uniforms.uOpacity.value = 1;
+        m.mesh.scale.setScalar(1);
+      });
+    }
+
+    // ---- scroll coupling ----
+    let velocity = 0;
+    let lastScroll = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (reduced) return;
+        const delta = window.scrollY - lastScroll;
+        lastScroll = window.scrollY;
+        velocity = Math.max(-6, Math.min(6, velocity + delta * 0.0042));
+      },
+      { passive: true }
+    );
+
+    // ---- drag ----
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let dragVelocity = 0;
+    let lastMoveTime = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      canvas.classList.add("drag");
+      canvas.setPointerCapture(e.pointerId);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastMoveTime = performance.now();
+      velocity = 0;
+      dragVelocity = 0;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      const width = Math.max(1, wrap.clientWidth);
+      const dRot = (dx * 2.6) / width;
+      group.rotation.y += dRot;
+      group.rotation.x = Math.max(-0.55, Math.min(0.75, group.rotation.x + (dy * 2.6) / width * 0.8));
+
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - lastMoveTime) / 1000);
+      lastMoveTime = now;
+      const instantaneous = dRot / dt;
+      dragVelocity = 0.6 * dragVelocity + 0.4 * instantaneous;
+    });
+
+    function release() {
+      if (!dragging) return;
+      dragging = false;
+      canvas.classList.remove("drag");
+      velocity = Math.max(-6, Math.min(6, dragVelocity));
+      dragVelocity = 0;
+    }
+    canvas.addEventListener("pointerup", release);
+    canvas.addEventListener("pointercancel", release);
+    canvas.addEventListener("pointerleave", release);
+
+    // ---- visibility ----
+    let visible = true;
+    if (typeof IntersectionObserver !== "undefined") {
+      new IntersectionObserver(
+        (entries) => {
+          visible = entries[0].isIntersecting;
+        },
+        { rootMargin: "120px" }
+      ).observe(wrap);
+    }
+
+    // ---- render loop ----
+    let lastTime = performance.now() / 1000;
+
+    function frame() {
+      requestAnimationFrame(frame);
+      const now = performance.now() / 1000;
+      const dt = Math.min(0.05, now - lastTime);
+      lastTime = now;
+
+      if (introStart !== null && !introDone) {
+        const elapsed = now - introStart;
+        const p = Math.min(1, elapsed / 1.1);
+        const e = 1 - Math.pow(1 - p, 3);
+
+        const s = 0.42 + 0.58 * e;
+        group.scale.set(s, s * (0.22 + 0.78 * e), s);
+        group.position.y = -(1 - e) * 0.62;
+        group.rotation.y += Math.pow(1 - e, 2) * 2.6 * dt;
+
+        meshes.forEach((m, i) => {
+          const t = (elapsed - delays[i]) / 0.5;
+          const k = Math.max(0, Math.min(1, t));
+          const ease = 1 - Math.pow(1 - k, 3);
+          m.material.uniforms.uOpacity.value = ease;
+          m.mesh.scale.setScalar(0.9 + 0.1 * ease);
+        });
+
+        if (elapsed > BUILD_END) {
+          meshes.forEach((m) => {
+            m.material.uniforms.uOpacity.value = 1;
+            m.mesh.scale.setScalar(1);
+          });
+          group.scale.set(1, 1, 1);
+          group.position.y = 0;
+          introDone = true;
+        }
+      }
+
+      if (!dragging && !reduced) {
+        group.rotation.y += velocity * dt;
+        velocity *= Math.exp(-2.6 * dt);
+        group.rotation.x += (0.2 - group.rotation.x) * (1 - Math.exp(-2.2 * dt));
+      }
+
+      if (visible || !introDone) renderer.render(scene, camera);
+    }
+
+    if (reduced) {
+      group.scale.set(1, 1, 1);
+      group.position.y = 0;
+    }
+    frame();
+  }
+</script>
+</body>
+</html>
